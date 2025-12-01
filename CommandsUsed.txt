@@ -1,0 +1,73 @@
+
+--Grant Dataproc Worker
+gcloud projects add-iam-policy-binding ceremonial-orb-478604-r0 \
+    --member="serviceAccount:628143880770-compute@developer.gserviceaccount.com" \
+    --role="roles/dataproc.worker"
+
+--Grant Dataproc Editor (fixes autoscaling policy error)
+
+gcloud projects add-iam-policy-binding ceremonial-orb-478604-r0 \
+    --member="serviceAccount:628143880770-compute@developer.gserviceaccount.com" \
+    --role="roles/dataproc.editor"
+
+
+--Grant Storage Admin (GCS read/write for Bronze/Silver/Gold layers)
+gcloud projects add-iam-policy-binding ceremonial-orb-478604-r0 \
+    --member="serviceAccount:628143880770-compute@developer.gserviceaccount.com" \
+    --role="roles/storage.admin"
+
+Run Serverless DataProc Bronze Ingestion Job
+gcloud dataproc batches submit pyspark     gs://retailsales-project/code/bronze_ingest.py
+--region=us-central1     --deps-bucket=gs://retailsales-project/dep     --batch=bronze-retail-batch-01     --version=2.1
+
+--Logs
+Batch [bronze-retail-batch-01] submitted.
+Using the default container image
+Waiting for container log creation
+PYSPARK_PYTHON=/opt/dataproc/conda/bin/python
+JAVA_HOME=/usr/lib/jvm/temurin-17-jdk-amd64
+SPARK_EXTRA_CLASSPATH=
+:: loading settings :: file = /etc/spark/conf/ivysettings.xml
+Reading products from: gs://retailsales-project/landing/products/products.csv
+Writing bronze data to: gs://retailsales-project/bronze/products/dt=2025-11-25
+Reading customers from: gs://retailsales-project/landing/customers/customers.csv
+Writing bronze data to: gs://retailsales-project/bronze/customers/dt=2025-11-25
+Reading sales from: gs://retailsales-project/landing/sales/sales_data.csv
+Writing bronze data to: gs://retailsales-project/bronze/sales/dt=2025-11-25
+Batch [bronze-retail-batch-01] finished.
+metadata:
+  '@type': type.googleapis.com/google.cloud.dataproc.v1.BatchOperationMetadata
+  batch: projects/ceremonial-orb-478604-r0/locations/us-central1/batches/bronze-retail-batch-01
+  batchUuid: 0c3c6d0d-083a-4b2c-a101-5589bd8debbd
+  createTime: '2025-11-25T01:51:03.746299Z'
+  description: Batch
+  labels:
+    goog-dataproc-batch-id: bronze-retail-batch-01
+    goog-dataproc-batch-uuid: 0c3c6d0d-083a-4b2c-a101-5589bd8debbd
+    goog-dataproc-drz-resource-uuid: batch-0c3c6d0d-083a-4b2c-a101-5589bd8debbd
+    goog-dataproc-location: us-central1
+  operationType: BATCH
+name: projects/ceremonial-orb-478604-r0/regions/us-central1/operations/f74639c2-aaf3-3f0c-8feb-7056eb4d0350
+
+
+
+
+--Run Serverless DataProc Silver Transformed Ingestion Job
+gcloud dataproc batches submit pyspark \
+    gs://retailsales-project/code/silver_transform.py \
+    --region=us-central1 \
+    --deps-bucket=gs://retailsales-project/dep \
+    --batch=silver-retail-batch-01 \
+    --version=2.1
+
+
+--Run Serverless DataProc Gold Data Bq Ingestion Job
+gcloud dataproc batches submit pyspark \
+    gs://retailsales-project/code/gold_ingest.py \
+    --region=us-central1 \
+    --deps-bucket=gs://retailsales-project/dep \
+    --batch=gold-retail-batch-01 \
+    --version=2.1
+
+created a cluster to run this job
+gcloud dataproc jobs submit pyspark     gs://retailsales-project/code/gold_ingest.py     --cluster=retail-cluster     --region=us-central1

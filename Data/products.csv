@@ -1,0 +1,83 @@
+product_id,category,brand,unit_price,cost_price
+P1001,Electronics,Apple,955.32,524.45
+P1002,Electronics,Apple,29.04,15.66
+P1003,Electronics,Samsung,123.87,77.76
+P1004,Electronics,Samsung,283.56,205.98
+P1005,Electronics,Sony,227.67,157.64
+P1006,Electronics,Sony,478.33,326.2
+P1007,Electronics,Dell,395.24,259.15
+P1008,Electronics,Dell,453.19,285.22
+P1009,Electronics,HP,10.96,6.92
+P1010,Electronics,HP,789.91,628.48
+P1011,Electronics,Lenovo,94.63,50.05
+P1012,Electronics,Lenovo,279.58,148.9
+P1013,Electronics,Google,1187.3,710.25
+P1014,Electronics,Google,995.67,685.89
+P1015,Electronics,Microsoft,220.28,111.26
+P1016,Electronics,Microsoft,1063.16,794.78
+P1017,Electronics,OnePlus,1175.45,817.19
+P1018,Electronics,OnePlus,286.34,223.19
+P1019,Electronics,Xiaomi,638.9,425.97
+P1020,Electronics,Xiaomi,435.53,226.59
+P1021,Home Appliances,LG,831.87,483.05
+P1022,Home Appliances,LG,295.67,227.59
+P1023,Home Appliances,Bosch,1021.27,549.91
+P1024,Home Appliances,Bosch,369.88,247.21
+P1025,Home Appliances,Philips,1076.76,615.85
+P1026,Home Appliances,Philips,377.15,280.42
+P1027,Home Appliances,Whirlpool,838.04,421.08
+P1028,Home Appliances,Whirlpool,514.01,403.83
+P1029,Home Appliances,Haier,339.88,221.29
+P1030,Home Appliances,Haier,355.82,185.56
+P1031,Home Appliances,IFB,265.16,183.7
+P1032,Home Appliances,IFB,353.91,184.43
+P1033,Home Appliances,Panasonic,342.6,250.56
+P1034,Home Appliances,Panasonic,178.07,118.26
+P1035,Home Appliances,Voltas,284.03,198.82
+P1036,Home Appliances,Voltas,1150.62,787.03
+P1037,Home Appliances,Kenmore,468.78,308.09
+P1038,Home Appliances,Kenmore,1065.62,705.13
+P1039,Clothing,Nike,991.18,711.16
+P1040,Clothing,Nike,219.46,146.68
+P1041,Clothing,Adidas,280.97,190.93
+P1042,Clothing,Adidas,490.12,324.64
+P1043,Clothing,Puma,984.08,643.3
+P1044,Clothing,Puma,151.41,86.41
+P1045,Clothing,Reebok,1050.12,575.33
+P1046,Clothing,Reebok,604.15,440.84
+P1047,Clothing,Zara,1141.06,908.33
+P1048,Clothing,Zara,233.58,121.03
+P1049,Clothing,H&M,611.88,453.66
+P1050,Clothing,H&M,1181.38,597.68
+P1051,Clothing,Gap,909.78,663.61
+P1052,Clothing,Gap,794.5,615.26
+P1053,Clothing,Levis,1151.22,830.23
+P1054,Clothing,Levis,1125.54,878.56
+P1055,Clothing,Uniqlo,97.21,72.7
+P1056,Clothing,Uniqlo,794.69,553.23
+P1057,Clothing,Under Armour,183.63,118.56
+P1058,Clothing,Under Armour,354.12,194.92
+P1059,Grocery,Kelloggs,966.16,632.32
+P1060,Grocery,Kelloggs,180.56,141.98
+P1061,Grocery,Nestle,98.37,78.18
+P1062,Grocery,Nestle,970.39,641.36
+P1063,Grocery,PepsiCo,1077.93,796.63
+P1064,Grocery,PepsiCo,13.22,7.52
+P1065,Grocery,Hershey,874.15,581.73
+P1066,Grocery,Hershey,495.95,290.39
+P1067,Grocery,General Mills,428.85,341.18
+P1068,Grocery,General Mills,811.56,597.04
+P1069,Grocery,Quaker,721.68,391.38
+P1070,Grocery,Quaker,143.46,74.59
+P1071,Grocery,Tropicana,159.04,83.96
+P1072,Grocery,Tropicana,312.76,235.26
+P1073,Sports,Wilson,500.66,337.65
+P1074,Sports,Wilson,1125.88,701.19
+P1075,Sports,Yonex,415.03,228.87
+P1076,Sports,Yonex,138.68,76.48
+P1077,Sports,Spalding,42.19,27.29
+P1078,Sports,Spalding,216.84,172.43
+P1079,Sports,Nivia,497.55,269.14
+P1080,Sports,Nivia,1134.65,876.58
+P1081,Sports,Decathlon,703.09,466.45
+P1082,Sports,Decathlon,939.26,630.17
