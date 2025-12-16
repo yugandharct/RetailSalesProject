@@ -28,12 +28,11 @@ if __name__ == "__main__":
     # Load Silver data
     df = spark.read.option("multiline", "true").json(SILVER)
 
-    # Ensure dt is proper date type
     df = df.withColumn("dt", to_date(col("dt")))
 
-    # -----------------------------------------------------
+    
     # 1. GOLD: DAILY SALES 
-    # -----------------------------------------------------
+    
     gold_daily_sales = (
         df.groupBy("dt", "store_id")
         .agg(
@@ -47,9 +46,9 @@ if __name__ == "__main__":
 
     write_to_bq(gold_daily_sales, "gold_daily_sales")
 
-    # -----------------------------------------------------
+    
     # 2. GOLD: PRODUCT PERFORMANCE
-    # -----------------------------------------------------
+    
     gold_product_performance = (
         df.groupBy("product_id", "brand", "category")
         .agg(
@@ -64,9 +63,9 @@ if __name__ == "__main__":
 
     write_to_bq(gold_product_performance, "gold_product_performance")
 
-    # -----------------------------------------------------
+    
     # 3. GOLD: CUSTOMER KPIs
-    # -----------------------------------------------------
+    
     customer_pref = (
         df.groupBy("customer_id", "category")
         .agg(sum("sales_amount").alias("category_spend"))

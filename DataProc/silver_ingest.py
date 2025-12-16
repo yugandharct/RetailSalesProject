@@ -14,16 +14,16 @@ if __name__ == "__main__":
     BRONZE = "gs://retailsales-project/bronze"
     SILVER = "gs://retailsales-project/silver"
 
-    # -----------------------------------
-    # 1. Load Bronze Data (NO strict schema)
-    # -----------------------------------
+    
+    # 1. Load Bronze Data 
+
     sales_df = spark.read.parquet(f"{BRONZE}/sales/*")
     products_df = spark.read.parquet(f"{BRONZE}/products/*")
     customers_df = spark.read.parquet(f"{BRONZE}/customers/*")
 
-    # -----------------------------------
-    # 2. Clean & validate sales (NO schema rebuild)
-    # -----------------------------------
+    
+    # 2. Clean & validate sales 
+
     # Remove bad records
     bad_df = sales_df.filter(
         col("customer_id").isNull() |
@@ -40,9 +40,8 @@ if __name__ == "__main__":
     # Deduplicate
     sales_df = sales_df.dropDuplicates(["transaction_id", "transaction_timestamp"])
 
-    # -----------------------------------
-    # 3. JOIN WITH DIMENSIONS (explicit selections)
-    # -----------------------------------
+
+    # 3. JOIN WITH DIMENSIONS
     joined_df = (
         sales_df.alias("s")
         .join(products_df.alias("p"), col("s.product_id") == col("p.product_id"), "left")
@@ -71,9 +70,9 @@ if __name__ == "__main__":
         )
     )
 
-    # -----------------------------------
+    
     # 4. Derived metrics
-    # -----------------------------------
+    
     final_df = joined_df.withColumn(
         "sales_amount", expr("quantity * sales_unit_price - discount")
     ).withColumn(
@@ -84,9 +83,9 @@ if __name__ == "__main__":
         "ingestion_ts", current_timestamp()
     )
 
-    # -----------------------------------
+    
     # 5. Write partitioned JSON
-    # -----------------------------------
+    
     dt_values = final_df.select("dt").distinct().collect()
 
     for row in dt_values:
