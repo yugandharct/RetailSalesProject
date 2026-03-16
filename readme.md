@@ -28,7 +28,7 @@ This repo is designed as a **portfolio project** to demonstrate practical data e
 ├── dataproc/
 │   ├── bronze_ingest.py    # Raw → Bronze layer
 │   ├── silver_ingest.py    # Bronze → Silver layer
-│   └── gold_ingest.py      # Silver → Gold layer
+│   └── gold_ingest.py      # Silver → Gold layer2
 └── README.md
 
 
